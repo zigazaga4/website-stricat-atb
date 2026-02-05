@@ -1,0 +1,457 @@
+.tradingview-container {
+  width: 100%;
+  overflow: hidden;
+  background-color: #f9fafb;
+  display: flex;
+  flex-direction: column;
+}
+
+.tradingview-container.dark {
+  background-color: #0f0f0f;
+}
+
+.timeframe-selector {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px 12px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  gap: 6px;
+}
+
+.timeframe-selector.dark {
+  background-color: #1a1a1a;
+  border-bottom-color: #2a2a2a;
+}
+
+.timeframe-button {
+  padding: 6px 12px;
+  border-radius: 6px;
+  background-color: #f3f4f6;
+  min-width: 42px;
+  text-align: center;
+  border: none;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: #6b7280;
+  transition: all 0.2s;
+}
+
+.timeframe-button:hover {
+  background-color: #e5e7eb;
+}
+
+.timeframe-button.dark {
+  background-color: #2a2a2a;
+  color: #9ca3af;
+}
+
+.timeframe-button.dark:hover {
+  background-color: #3a3a3a;
+}
+
+.timeframe-button.active {
+  background-color: #667eea;
+  color: #ffffff;
+}
+
+.timeframe-button.active.dark {
+  background-color: #5568d3;
+}
+
+.chart-wrapper {
+  flex: 1;
+  position: relative;
+  min-height: 150px;
+  overflow: hidden;
+}
+
+.chart-iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background-color: #ffffff;
+  /* Hidden iframes need absolute positioning to stack properly */
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.loading-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f9fafb;
+}
+
+.loading-spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #667eea;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* OCO Info Container - Displays OCO order targets below chart */
+.oco-info-container {
+  background-color: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 140px;
+  overflow-y: auto;
+  /* macOS specific fixes */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  flex-shrink: 0;
+}
+
+.oco-info-container.dark {
+  background-color: #1a1a1a;
+  border-top-color: #2a2a2a;
+}
+
+/* Each OCO order row */
+.oco-info-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  background-color: rgba(0, 0, 0, 0.02);
+  border-radius: 6px;
+  flex-wrap: wrap;
+  min-height: 36px;
+}
+
+.oco-info-row:last-child {
+  border-bottom: none;
+}
+
+.oco-info-container.dark .oco-info-row {
+  border-bottom-color: rgba(255, 255, 255, 0.05);
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* OCO order number label (shown when multiple orders exist) */
+.oco-order-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  min-width: 55px;
+  flex-shrink: 0;
+}
+
+.oco-order-label.dark {
+  color: #d1d5db;
+}
+
+.oco-info-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.oco-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.oco-indicator.green { background-color: #10b981; }
+.oco-indicator.blue { background-color: #3b82f6; }
+.oco-indicator.red { background-color: #ef4444; }
+
+.oco-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: #6b7280;
+  white-space: nowrap;
+}
+
+.oco-label.dark { color: #9ca3af; }
+
+.oco-value {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Mono', 'Menlo', monospace;
+}
+
+.oco-value.dark { color: #e5e7eb; }
+.oco-value.green { color: #10b981; }
+.oco-value.blue { color: #3b82f6; }
+.oco-value.red { color: #ef4444; }
+
+/* Resize Handle - Draggable bar at bottom of chart */
+.chart-resize-handle {
+  width: 100%;
+  height: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: ns-resize;
+  background-color: #f3f4f6;
+  border-top: 1px solid #e5e7eb;
+  transition: background-color 0.2s;
+  flex-shrink: 0;
+}
+
+.chart-resize-handle:hover {
+  background-color: #e5e7eb;
+}
+
+.chart-resize-handle.dark {
+  background-color: #1a1a1a;
+  border-top-color: #2a2a2a;
+}
+
+.chart-resize-handle.dark:hover {
+  background-color: #2a2a2a;
+}
+
+.chart-resize-handle-bar {
+  width: 40px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: #9ca3af;
+  transition: background-color 0.2s, width 0.2s;
+}
+
+.chart-resize-handle:hover .chart-resize-handle-bar {
+  background-color: #667eea;
+  width: 60px;
+}
+
+.chart-resize-handle.dark .chart-resize-handle-bar {
+  background-color: #4b5563;
+}
+
+.chart-resize-handle.dark:hover .chart-resize-handle-bar {
+  background-color: #667eea;
+}
+
+/* Disable pointer events on iframes while resizing to prevent interference */
+.tradingview-container.resizing .chart-iframe {
+  pointer-events: none;
+}
+
+/* Prevent text selection while resizing */
+.tradingview-container.resizing {
+  user-select: none;
+}
+
+/* OCO Delete Button - Obvious red delete button with icon and text */
+.oco-delete-btn {
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin-left: auto;
+  transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+  box-shadow: 0 1px 3px rgba(239, 68, 68, 0.3);
+}
+
+.oco-delete-btn:hover {
+  background-color: #dc2626;
+  transform: scale(1.05);
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.4);
+}
+
+.oco-delete-btn:active {
+  transform: scale(0.95);
+}
+
+.oco-delete-btn.dark {
+  background-color: #b91c1c;
+  box-shadow: 0 1px 3px rgba(185, 28, 28, 0.4);
+}
+
+.oco-delete-btn.dark:hover {
+  background-color: #ef4444;
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.5);
+}
+
+.oco-delete-btn svg {
+  flex-shrink: 0;
+}
+
+/* OCO Delete Confirmation Modal */
+.oco-delete-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.oco-delete-modal {
+  background-color: white;
+  border-radius: 16px;
+  padding: 28px 32px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideUp 0.25s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.oco-delete-modal.dark {
+  background-color: #1f2937;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.oco-delete-modal-icon {
+  margin-bottom: 16px;
+}
+
+.oco-delete-modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 12px 0;
+}
+
+.oco-delete-modal.dark .oco-delete-modal-title {
+  color: #f9fafb;
+}
+
+.oco-delete-modal-message {
+  font-size: 14px;
+  color: #4b5563;
+  margin: 0 0 8px 0;
+  line-height: 1.5;
+}
+
+.oco-delete-modal.dark .oco-delete-modal-message {
+  color: #9ca3af;
+}
+
+.oco-delete-modal-message strong {
+  color: #111827;
+}
+
+.oco-delete-modal.dark .oco-delete-modal-message strong {
+  color: #f9fafb;
+}
+
+.oco-delete-modal-warning {
+  font-size: 13px;
+  color: #f59e0b;
+  background-color: #fef3c7;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 16px 0 20px 0;
+  line-height: 1.4;
+}
+
+.oco-delete-modal.dark .oco-delete-modal-warning {
+  background-color: rgba(245, 158, 11, 0.15);
+  color: #fbbf24;
+}
+
+.oco-delete-modal-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.oco-delete-modal-btn {
+  flex: 1;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.oco-delete-modal-btn.cancel {
+  background-color: #e5e7eb;
+  color: #374151;
+}
+
+.oco-delete-modal-btn.cancel:hover {
+  background-color: #d1d5db;
+}
+
+.oco-delete-modal-btn.cancel.dark {
+  background-color: #374151;
+  color: #e5e7eb;
+}
+
+.oco-delete-modal-btn.cancel.dark:hover {
+  background-color: #4b5563;
+}
+
+.oco-delete-modal-btn.confirm {
+  background-color: #ef4444;
+  color: white;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+}
+
+.oco-delete-modal-btn.confirm:hover {
+  background-color: #dc2626;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
+
+/* Pulse animation for OCO trailing updates */
+@keyframes pulse {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

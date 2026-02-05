@@ -1,0 +1,278 @@
+/* AuthScreen styles - converted from React Native StyleSheet */
+
+.auth-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 100vh;
+  background-color: #0f0f0f;
+}
+
+.auth-scroll-content {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.auth-form-container {
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-title {
+  font-size: 32px;
+  font-weight: bold;
+  color: #fff;
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.auth-subtitle {
+  font-size: 16px;
+  color: #9ca3af;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.auth-input {
+  background-color: #1a1a1a;
+  border: 1.5px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  font-size: 16px;
+  color: #fff;
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.auth-input::placeholder {
+  color: #6b7280;
+}
+
+.auth-input:focus {
+  border-color: #1e5eff;
+}
+
+.auth-password-container {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.auth-password-input {
+  background-color: #1a1a1a;
+  border: 1.5px solid #2a2a2a;
+  border-radius: 12px;
+  padding: 16px;
+  padding-right: 50px;
+  font-size: 16px;
+  color: #fff;
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.auth-password-input::placeholder {
+  color: #6b7280;
+}
+
+.auth-password-input:focus {
+  border-color: #1e5eff;
+}
+
+.auth-eye-button {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-eye-button:hover {
+  color: #9ca3af;
+}
+
+.auth-button {
+  background-color: #1e5eff;
+  border-radius: 12px;
+  padding: 18px;
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  margin-top: 8px;
+  box-shadow: 0 4px 8px rgba(30, 94, 255, 0.3);
+  color: #fff;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.auth-button:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.auth-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.auth-button-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.auth-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.auth-switch-button {
+  margin-top: 24px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #1e5eff;
+  font-size: 15px;
+  font-weight: 600;
+  width: 100%;
+  text-align: center;
+  padding: 8px;
+}
+
+.auth-switch-button:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.auth-switch-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Divider styles */
+.auth-divider-container {
+  display: flex;
+  align-items: center;
+  margin: 20px 0;
+}
+
+.auth-divider-line {
+  flex: 1;
+  height: 1px;
+  background-color: #2a2a2a;
+}
+
+.auth-divider-text {
+  color: #6b7280;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+/* Google Sign-In Button */
+.auth-google-button {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 16px;
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #333333;
+  font-size: 16px;
+  font-weight: 600;
+  transition: opacity 0.2s, transform 0.1s, background-color 0.2s;
+}
+
+.auth-google-button:hover:not(:disabled) {
+  background-color: #f5f5f5;
+  transform: translateY(-1px);
+}
+
+.auth-google-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.auth-google-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.auth-google-icon {
+  width: 20px;
+  height: 20px;
+}
+
+/* Dark spinner for Google button */
+.auth-spinner-dark {
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  border-top-color: #333;
+}
+
+/* Guest Mode Button */
+.auth-guest-button {
+  background-color: transparent;
+  border-radius: 12px;
+  padding: 16px;
+  width: 100%;
+  border: 1px dashed #6b7280;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #9ca3af;
+  font-size: 16px;
+  font-weight: 500;
+  transition: opacity 0.2s, transform 0.1s, border-color 0.2s, color 0.2s;
+  margin-top: 8px;
+}
+
+.auth-guest-button:hover:not(:disabled) {
+  border-color: #9ca3af;
+  color: #d1d5db;
+  transform: translateY(-1px);
+}
+
+.auth-guest-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.auth-guest-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Guest hint text */
+.auth-guest-hint {
+  color: #6b7280;
+  font-size: 12px;
+  text-align: center;
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+

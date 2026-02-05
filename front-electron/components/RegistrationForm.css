@@ -1,0 +1,546 @@
+/* RegistrationForm styles - converted from React Native StyleSheet */
+
+.reg-container {
+  flex: 1;
+  background-color: #0f0f0f;
+  overflow-y: auto;
+  min-height: 100vh;
+}
+
+.reg-content-container {
+  padding: 24px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.reg-header {
+  margin-bottom: 20px;
+}
+
+.reg-back-button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 8px 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #1e5eff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.reg-back-button:hover {
+  text-decoration: underline;
+}
+
+.reg-title {
+  font-size: 32px;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 8px;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.reg-subtitle {
+  font-size: 15px;
+  color: #9ca3af;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.reg-row {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.reg-input {
+  background-color: #1a1a1a;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 15px;
+  color: #ffffff;
+  margin-bottom: 16px;
+  border: 1.5px solid #2a2a2a;
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.reg-input::placeholder {
+  color: #6b7280;
+}
+
+.reg-input:focus {
+  border-color: #1e5eff;
+}
+
+.reg-half-input {
+  flex: 1;
+}
+
+.reg-password-container {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.reg-password-input {
+  background-color: #1a1a1a;
+  border-radius: 12px;
+  padding: 16px;
+  padding-right: 50px;
+  font-size: 15px;
+  color: #ffffff;
+  border: 1.5px solid #2a2a2a;
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.reg-password-input::placeholder {
+  color: #6b7280;
+}
+
+.reg-password-input:focus {
+  border-color: #1e5eff;
+}
+
+.reg-eye-button {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #6b7280;
+  display: flex;
+  align-items: center;
+}
+
+.reg-eye-button:hover {
+  color: #9ca3af;
+}
+
+.reg-password-strength-container {
+  background-color: #1a1a1a;
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 16px;
+  border: 1.5px solid #2a2a2a;
+}
+
+.reg-strength-bar-container {
+  margin-bottom: 12px;
+}
+
+.reg-strength-bar-background {
+  height: 6px;
+  background-color: #2a2a2a;
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.reg-strength-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s, background-color 0.3s;
+}
+
+.reg-strength-label {
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+}
+
+.reg-password-requirement {
+  margin-bottom: 6px;
+}
+
+.reg-requirement-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.reg-requirement-met {
+  color: #10b981;
+  font-size: 13px;
+}
+
+.reg-requirement-unmet {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+.reg-password-mismatch {
+  color: #ef4444;
+  font-size: 13px;
+  margin-top: -12px;
+  margin-bottom: 16px;
+  margin-left: 4px;
+}
+
+.reg-picker-button {
+  background-color: #1a1a1a;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+  border: 1.5px solid #2a2a2a;
+  width: 100%;
+  box-sizing: border-box;
+  cursor: pointer;
+  text-align: left;
+}
+
+.reg-picker-button-text {
+  font-size: 15px;
+  color: #6b7280;
+}
+
+.reg-picker-button-text-selected {
+  font-size: 15px;
+  color: #ffffff;
+}
+
+.reg-picker-container {
+  background-color: #1a1a1a;
+  border-radius: 12px;
+  border: 1.5px solid #2a2a2a;
+  margin-bottom: 16px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.reg-picker-item {
+  padding: 16px;
+  border-bottom: 1px solid #2a2a2a;
+  cursor: pointer;
+  background: none;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  width: 100%;
+  text-align: left;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.reg-picker-item:hover {
+  background-color: #2a2a2a;
+}
+
+.reg-picker-item:last-child {
+  border-bottom: none;
+}
+
+.reg-date-label {
+  color: #9ca3af;
+  font-size: 14px;
+  margin-bottom: 8px;
+  margin-left: 4px;
+}
+
+.reg-date-picker-row {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.reg-date-box {
+  flex: 1;
+  background-color: #1a1a1a;
+  border-radius: 12px;
+  padding: 16px;
+  border: 1.5px solid #2a2a2a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.reg-date-box:hover {
+  border-color: #3a3a3a;
+}
+
+.reg-year-box {
+  flex: 1.5;
+}
+
+.reg-date-box-text {
+  color: #6b7280;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.reg-date-box-text-selected {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.reg-scroll-picker-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.95);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.reg-scroll-picker-content {
+  background-color: #1a1a1a;
+  border-radius: 16px;
+  width: 85%;
+  max-width: 400px;
+  height: 60%;
+  max-height: 500px;
+  border: 1.5px solid #2a2a2a;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.reg-scroll-picker-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ffffff;
+  padding: 20px;
+  text-align: center;
+  border-bottom: 1.5px solid #2a2a2a;
+  background-color: #1a1a1a;
+}
+
+.reg-scroll-picker-scroll {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.reg-scroll-picker-item {
+  padding: 16px;
+  border-bottom: 1px solid #2a2a2a;
+  text-align: center;
+  cursor: pointer;
+  background: none;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  width: 100%;
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.reg-scroll-picker-item:hover {
+  background-color: #2a2a2a;
+}
+
+.reg-scroll-picker-item-selected {
+  background-color: #1e5eff;
+  font-weight: bold;
+}
+
+.reg-scroll-picker-item-selected:hover {
+  background-color: #1e5eff;
+}
+
+.reg-scroll-picker-close {
+  padding: 16px;
+  text-align: center;
+  border-top: 1.5px solid #2a2a2a;
+  cursor: pointer;
+  background: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
+  width: 100%;
+  color: #1e5eff;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.reg-scroll-picker-close:hover {
+  background-color: #2a2a2a;
+}
+
+.reg-checkbox-container {
+  margin-bottom: 20px;
+}
+
+.reg-checkbox {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  width: 100%;
+  text-align: left;
+}
+
+.reg-checkbox-box {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  border: 2px solid #1e5eff;
+  margin-right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.reg-checkbox-box-checked {
+  background-color: #1e5eff;
+}
+
+.reg-checkbox-check {
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.reg-checkbox-check-icon {
+  color: #fff;
+  stroke-width: 3;
+}
+
+.reg-checkbox-label {
+  font-size: 14px;
+  color: #d1d5db;
+  flex: 1;
+}
+
+.reg-submit-button {
+  background-color: #1e5eff;
+  border-radius: 12px;
+  padding: 18px;
+  width: 100%;
+  border: none;
+  cursor: pointer;
+  margin-top: 12px;
+  margin-bottom: 16px;
+  box-shadow: 0 4px 8px rgba(30, 94, 255, 0.3);
+  color: #fff;
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s, transform 0.1s;
+}
+
+.reg-submit-button:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+.reg-submit-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.reg-spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: reg-spin 0.8s linear infinite;
+}
+
+@keyframes reg-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.reg-cancel-button {
+  padding: 14px;
+  width: 100%;
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 20px;
+  color: #1e5eff;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.reg-cancel-button:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+.reg-cancel-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Country picker dropdown */
+.reg-country-picker-container {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.reg-country-search {
+  background-color: #1a1a1a;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 15px;
+  color: #ffffff;
+  border: 1.5px solid #2a2a2a;
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.reg-country-search::placeholder {
+  color: #6b7280;
+}
+
+.reg-country-search:focus {
+  border-color: #1e5eff;
+}
+
+.reg-country-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: #1a1a1a;
+  border: 1.5px solid #2a2a2a;
+  border-radius: 12px;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 100;
+  margin-top: 4px;
+}
+
+.reg-country-item {
+  padding: 12px 16px;
+  cursor: pointer;
+  color: #ffffff;
+  font-size: 15px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.reg-country-item:hover {
+  background-color: #2a2a2a;
+}
+
+.reg-country-item:last-child {
+  border-bottom: none;
+}
+

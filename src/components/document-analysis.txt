@@ -1,0 +1,51 @@
+
+# Overview  
+The Small Business Digital Services Act 2024 introduces mandatory digital obligations for “eligible small businesses” (fewer than 50 employees, turnover ≤£10.2 m). It aims to modernise commerce, enhance consumer protection and enforce accessibility.
+
+---
+
+## Key Obligations  
+1. **Digital Payment Acceptance (s.3)**  
+   - Must accept at least one “digital payment” (debit/credit card; regulator-approved mobile apps; electronic bank transfer).  
+   - Exemptions: wholly cash-only local markets or s.7 exemption.
+
+2. **Online Presence (s.4)**  
+   - Maintain either a website with accurate business details (name, registration, address, contact, goods/services) or a verified profile on an approved marketplace.
+
+3. **Digital Accessibility (s.5)**  
+   - All digital services must meet WCAG 2.1 AA.  
+   - Secretary of State may impose further standards by regulation.
+
+---
+
+## Enforcement & Penalties  
+- **Powers (s.6)**: Financial Conduct Authority (or designated body) may compel document production, inspections, interviews. Failure ⇒ offence.  
+- **Penalties (s.7)**: Civil fines per breach tiered: £500 → £2,000 → £5,000. Exemptions possible for “undue hardship” (application + fee).  
+- **Appeals (s.8)**: To First-Tier Tribunal within 28 days against penalties or exemption refusals.
+
+---
+
+## Risks & Compliance Challenges  
+- **Timetable**: Act in force 1 April 2025 (ss.9–10 on passage), leaving limited lead-in time.  
+- **Accessibility**: WCAG 2.1 AA compliance may require specialist audits and site redesign.  
+- **Regulator Discretion**: Broad investigatory powers risk intrusive inspections.  
+- **Penalties Stacking**: Repeated breaches can rapidly escalate fines.
+
+---
+
+## Strategic Recommendations  
+- Conduct gap-analysis audit of payment systems, web-presence and accessibility by Q1 2025.  
+- Where necessary, apply early for s.7 exemptions to avoid prosecution risk.  
+- Institute continuous monitoring and staff training to maintain compliance.  
+- Engage UX/accessibility consultants to certify WCAG compliance and retain evidence.  
+- Establish record-keeping protocols for online profiles and digital‐payment receipts to demonstrate good faith.
+
+---
+
+## Next Steps  
+- Map current digital capabilities against Act’s requirements.  
+- Prepare exemption dossiers for genuinely cash-only operations or undue hardship.  
+- Monitor forthcoming regulations under ss.9–10 for additional obligations.  
+- Plan budget for compliance costs and potential appeals.
+
+*This analysis provides the foundation for drafting compliance policies, defenses against enforcement actions, and preparation of exemption or appeal strategies.*  

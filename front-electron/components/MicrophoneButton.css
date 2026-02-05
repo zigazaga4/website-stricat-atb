@@ -1,0 +1,52 @@
+/* MicrophoneButton styles */
+
+.mic-button {
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+  background-color: #4a5568;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.mic-button:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: scale(1.05);
+}
+
+.mic-button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.mic-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mic-button-dark {
+  background-color: #4a5568;
+}
+
+.mic-button-recording {
+  background-color: #e53e3e;
+  animation: pulse 1s infinite;
+}
+
+.mic-button-transcribing {
+  background-color: #3182ce;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+

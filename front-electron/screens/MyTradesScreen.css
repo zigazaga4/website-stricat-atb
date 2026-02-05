@@ -1,0 +1,514 @@
+/* MyTradesScreen - Main Container */
+.my-trades-container { display: flex; flex-direction: column; height: 100%; background-color: #f5f5f5; position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: 100; }
+.my-trades-container.dark { background-color: #121212; }
+
+/* Header */
+.my-trades-header { display: flex; flex-direction: row; align-items: center; justify-content: space-between; padding: 16px 20px; background-color: #ffffff; border-bottom: 1px solid #e0e0e0; }
+.my-trades-header.dark { background-color: #1e1e1e; border-bottom-color: #333333; }
+
+.my-trades-back-button { display: flex; align-items: center; justify-content: center; background: none; border: none; padding: 8px; cursor: pointer; border-radius: 8px; transition: background-color 0.2s; }
+.my-trades-back-button:hover { background-color: rgba(0, 0, 0, 0.05); }
+.my-trades-back-button.dark:hover { background-color: rgba(255, 255, 255, 0.1); }
+
+.my-trades-header-title { font-size: 20px; font-weight: 700; color: #333333; margin: 0; }
+.my-trades-header-title.dark { color: #e8e8e8; }
+
+.my-trades-refresh-button { display: flex; align-items: center; justify-content: center; background: none; border: none; padding: 8px; cursor: pointer; border-radius: 8px; transition: background-color 0.2s; }
+.my-trades-refresh-button:hover { background-color: rgba(0, 0, 0, 0.05); }
+.my-trades-refresh-button.dark:hover { background-color: rgba(255, 255, 255, 0.1); }
+
+/* Content Area */
+.my-trades-content { flex: 1; overflow-y: auto; }
+
+/* Loading State */
+.my-trades-loading-container { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; padding: 100px 20px; }
+.my-trades-loading-text { font-size: 16px; color: #8E8E93; margin-top: 16px; }
+.my-trades-loading-text.dark { color: #98989F; }
+
+/* Error State */
+.my-trades-error-container { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; padding: 40px 20px; }
+.my-trades-error-text { font-size: 16px; color: #FF3B30; text-align: center; margin: 16px 0; }
+.my-trades-retry-button { padding: 12px 24px; background-color: #667eea; color: #fff; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; }
+.my-trades-retry-button:hover { background-color: #5a6fd6; }
+
+/* Empty State */
+.my-trades-empty-container { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; padding: 60px 40px; }
+.my-trades-empty-title { font-size: 20px; font-weight: 600; color: #333333; margin: 16px 0 8px; }
+.my-trades-empty-title.dark { color: #e8e8e8; }
+.my-trades-empty-text { font-size: 16px; color: #8E8E93; text-align: center; }
+.my-trades-empty-text.dark { color: #98989F; }
+/* Trades Container */
+.my-trades-trades-container { display: flex; flex-direction: column; flex: 1; overflow: hidden; }
+
+/* Asset Type Filter Bar */
+.my-trades-filter-bar { display: flex; flex-direction: row; gap: 8px; padding: 12px 16px; background-color: #ffffff; border-bottom: 1px solid #e0e0e0; overflow-x: auto; }
+.my-trades-filter-bar.dark { background-color: #1e1e1e; border-bottom-color: #333333; }
+.my-trades-filter-bar::-webkit-scrollbar { height: 0; display: none; }
+
+.my-trades-filter-btn { display: flex; flex-direction: row; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 20px; border: 1px solid #e0e0e0; background-color: #f8f8f8; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+.my-trades-filter-btn.dark { border-color: #444444; background-color: #2a2a2a; }
+.my-trades-filter-btn:hover { border-color: #667eea; background-color: rgba(102, 126, 234, 0.1); }
+.my-trades-filter-btn.dark:hover { border-color: #667eea; background-color: rgba(102, 126, 234, 0.2); }
+.my-trades-filter-btn.active { border-color: #667eea; background-color: #667eea; }
+.my-trades-filter-btn.active:hover { background-color: #5a6fd6; }
+
+.my-trades-filter-label { font-size: 13px; font-weight: 600; color: #555555; }
+.my-trades-filter-btn.dark .my-trades-filter-label { color: #cccccc; }
+.my-trades-filter-btn.active .my-trades-filter-label { color: #ffffff; }
+
+.my-trades-filter-count { font-size: 11px; font-weight: 600; color: #888888; background-color: #e0e0e0; padding: 2px 6px; border-radius: 10px; min-width: 18px; text-align: center; }
+.my-trades-filter-btn.dark .my-trades-filter-count { color: #aaaaaa; background-color: #444444; }
+.my-trades-filter-btn.active .my-trades-filter-count { color: #667eea; background-color: #ffffff; }
+
+/* Metamorphosis Button - Special styling */
+.my-trades-filter-btn.metamorphosis-btn { border-color: #667eea; background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%); }
+.my-trades-filter-btn.metamorphosis-btn:hover { background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%); }
+.my-trades-filter-btn.metamorphosis-btn.active { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-color: #667eea; }
+.my-trades-filter-btn.metamorphosis-btn .my-trades-filter-label { color: #667eea; }
+.my-trades-filter-btn.metamorphosis-btn.active .my-trades-filter-label { color: #ffffff; }
+
+
+/* Trade Picker */
+.my-trades-picker-container { padding: 16px; padding-bottom: 8px; background-color: #ffffff; border-bottom: 1px solid #e0e0e0; }
+.my-trades-picker-container.dark { background-color: #1e1e1e; border-bottom-color: #333333; }
+.my-trades-picker-title { font-size: 14px; font-weight: 600; color: #999999; margin-bottom: 12px; display: block; }
+.my-trades-picker-title.dark { color: #666666; }
+.my-trades-picker { display: flex; flex-direction: row; gap: 12px; overflow-x: auto; overflow-y: visible; padding-bottom: 12px; padding-top: 12px; position: relative; }
+.my-trades-picker::-webkit-scrollbar { height: 8px; }
+.my-trades-picker::-webkit-scrollbar-track { background: #f0f0f0; border-radius: 4px; }
+.my-trades-picker::-webkit-scrollbar-thumb { background: #c0c0c0; border-radius: 4px; cursor: pointer; }
+.my-trades-picker::-webkit-scrollbar-thumb:hover { background: #a0a0a0; }
+.my-trades-picker.dark::-webkit-scrollbar-track { background: #2a2a2a; }
+.my-trades-picker.dark::-webkit-scrollbar-thumb { background: #555555; }
+.my-trades-picker.dark::-webkit-scrollbar-thumb:hover { background: #666666; }
+
+.my-trades-picker-item { display: flex; flex-direction: column; align-items: center; padding: 12px 16px; background-color: #f0f0f0; border: 2px solid transparent; border-radius: 12px; cursor: pointer; min-width: 100px; transition: all 0.2s; }
+.my-trades-picker-item.dark { background-color: #2c2c2e; }
+.my-trades-picker-item:hover { background-color: #e8e8e8; }
+.my-trades-picker-item.dark:hover { background-color: #3a3a3c; }
+.my-trades-picker-item.selected { border-color: #667eea; background-color: rgba(102, 126, 234, 0.15); }
+.my-trades-picker-item.pending { border-color: #f59e0b; }
+.my-trades-picker-item.short { border-color: #ef4444; }
+.my-trades-picker-item.long { border-color: #10b981; }
+.my-trades-picker-item-header { display: flex; align-items: center; position: relative; margin-bottom: 8px; }
+.my-trades-pending-badge { position: absolute; top: -6px; right: -6px; background-color: #f59e0b; border-radius: 50%; padding: 4px; display: flex; align-items: center; justify-content: center; }
+/* Short Position Badge - red indicator for short positions in picker */
+.my-trades-short-badge { position: absolute; top: -6px; right: -6px; background-color: #ef4444; border-radius: 50%; padding: 4px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(239, 68, 68, 0.4); }
+/* Long Position Badge - green indicator for long positions in picker */
+.my-trades-long-badge { position: absolute; top: -6px; right: -6px; background-color: #10b981; border-radius: 50%; padding: 4px; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 4px rgba(16, 185, 129, 0.4); }
+
+/* Risk Alert Indicator - More prominent red styling */
+.my-trades-risk-indicator { position: absolute; top: -8px; left: -8px; border-radius: 50%; padding: 5px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.2s; z-index: 10; border: 2px solid #ffffff; }
+.my-trades-risk-indicator.high { background-color: #dc2626; animation: risk-pulse-high 1s ease-in-out infinite; box-shadow: 0 0 8px rgba(220, 38, 38, 0.6); }
+.my-trades-risk-indicator.low { background-color: #b91c1c; animation: risk-pulse-low 1.5s ease-in-out infinite; box-shadow: 0 0 6px rgba(185, 28, 28, 0.5); }
+.my-trades-risk-indicator:hover { transform: scale(1.3); }
+
+@keyframes risk-pulse-high {
+  0%, 100% { box-shadow: 0 0 8px rgba(220, 38, 38, 0.6); transform: scale(1); }
+  50% { box-shadow: 0 0 16px rgba(220, 38, 38, 0.9), 0 0 24px rgba(220, 38, 38, 0.4); transform: scale(1.1); }
+}
+
+@keyframes risk-pulse-low {
+  0%, 100% { box-shadow: 0 0 6px rgba(185, 28, 28, 0.5); }
+  50% { box-shadow: 0 0 12px rgba(185, 28, 28, 0.7); }
+}
+
+/* Risk Tooltip - Fixed positioning to prevent clipping */
+.my-trades-risk-tooltip { position: fixed; background-color: #ffffff; border-radius: 10px; padding: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); min-width: 200px; z-index: 9999; pointer-events: none; border: 1px solid rgba(220, 38, 38, 0.3); }
+.my-trades-risk-tooltip.dark { background-color: #1e1e1e; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5); border-color: rgba(220, 38, 38, 0.4); }
+.risk-tooltip-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(220, 38, 38, 0.2); }
+.risk-tooltip-title { font-size: 13px; font-weight: 700; color: #dc2626; }
+.my-trades-risk-tooltip.dark .risk-tooltip-title { color: #f87171; }
+.risk-tooltip-content { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+.risk-tooltip-severity { font-size: 12px; font-weight: 700; text-transform: uppercase; }
+.risk-tooltip-severity.critical { color: #dc2626; }
+.risk-tooltip-severity.high { color: #ea580c; }
+.risk-tooltip-severity.medium { color: #ca8a04; }
+.risk-tooltip-severity.low { color: #16a34a; }
+.risk-tooltip-count { font-size: 12px; color: #4b5563; }
+.my-trades-risk-tooltip.dark .risk-tooltip-count { color: #9ca3af; }
+.risk-tooltip-action { font-size: 11px; color: #667eea; font-weight: 600; }
+
+.my-trades-picker-symbol { font-size: 14px; font-weight: 700; color: #333333; }
+.my-trades-picker-symbol.dark { color: #e8e8e8; }
+.my-trades-picker-symbol.selected { color: #667eea; }
+.my-trades-picker-pl { font-size: 12px; font-weight: 600; margin-top: 4px; }
+.my-trades-picker-pl.positive { color: #10b981; }
+.my-trades-picker-pl.negative { color: #ef4444; }
+.my-trades-picker-order-type { font-size: 11px; color: #999999; margin-top: 4px; text-transform: uppercase; font-weight: 600; }
+.my-trades-picker-order-type.dark { color: #666666; }
+
+/* Scrollable Content Container - Contains Chart + Trade Details */
+.my-trades-scrollable-content { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
+
+/* Chart Container for TradingView Widget */
+.my-trades-chart-container { width: 100%; margin-bottom: 16px; border-radius: 8px; overflow: hidden; }
+
+/* Trade Detail Container */
+.my-trades-detail-container { flex: 1; padding: 16px; }
+.my-trades-detail-card { background-color: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08); }
+.my-trades-detail-card.dark { background-color: #1e1e1e; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); }
+/* Position Details */
+.my-trades-position-details { padding: 20px; }
+.my-trades-position-header { display: flex; flex-direction: row; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
+.my-trades-position-header-left { display: flex; flex-direction: row; align-items: center; gap: 12px; }
+.my-trades-position-info { display: flex; flex-direction: column; }
+.my-trades-position-symbol-row { display: flex; flex-direction: row; align-items: center; gap: 8px; }
+.my-trades-position-symbol { font-size: 20px; font-weight: 700; color: #333333; display: block; }
+.my-trades-position-symbol.dark { color: #e8e8e8; }
+/* Position Type Badge - SHORT and LONG indicators in detail view */
+.my-trades-position-type-badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+.my-trades-position-type-badge.short { background-color: #ef4444; color: #ffffff; box-shadow: 0 2px 4px rgba(239, 68, 68, 0.3); }
+.my-trades-position-type-badge.long { background-color: #10b981; color: #ffffff; box-shadow: 0 2px 4px rgba(16, 185, 129, 0.3); }
+.my-trades-position-description { font-size: 12px; color: #999999; display: block; margin-top: 2px; }
+.my-trades-position-description.dark { color: #666666; }
+.my-trades-position-account { font-size: 11px; color: #999999; display: block; margin-top: 4px; }
+.my-trades-position-account.dark { color: #666666; }
+.my-trades-price-container { text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
+.my-trades-live-price-row { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.my-trades-position-price { font-size: 22px; font-weight: 700; color: #333333; }
+.my-trades-position-price.dark { color: #e8e8e8; }
+.my-trades-live-indicator { display: flex; align-items: center; gap: 4px; background-color: rgba(16, 185, 129, 0.15); padding: 2px 6px; border-radius: 4px; }
+.my-trades-live-dot { width: 6px; height: 6px; background-color: #10b981; border-radius: 50%; animation: my-trades-pulse 2s infinite; }
+@keyframes my-trades-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+.my-trades-live-text { font-size: 9px; font-weight: 700; color: #10b981; letter-spacing: 0.5px; }
+.my-trades-profit-loss { font-size: 16px; font-weight: 600; display: block; margin-top: 4px; }
+.my-trades-profit-loss.positive { color: #10b981; }
+.my-trades-profit-loss.negative { color: #ef4444; }
+.my-trades-last-update { font-size: 10px; color: #999999; display: block; margin-top: 4px; }
+.my-trades-last-update.dark { color: #666666; }
+
+/* Position Stats */
+.my-trades-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid #e0e0e0; border-bottom: 1px solid #e0e0e0; margin-bottom: 16px; }
+.my-trades-stats.dark { border-top-color: #333333; border-bottom-color: #333333; }
+.my-trades-stat-item { display: flex; flex-direction: column; align-items: center; }
+.my-trades-stat-label { font-size: 12px; color: #999999; margin-bottom: 4px; }
+.my-trades-stat-label.dark { color: #666666; }
+.my-trades-stat-value { font-size: 16px; font-weight: 600; color: #333333; }
+.my-trades-stat-value.dark { color: #e8e8e8; }
+
+/* Trade Action Buttons Row */
+.my-trades-action-buttons-row { display: flex; flex-direction: row; gap: 12px; width: 100%; }
+/* Trade Action Button */
+.my-trades-action-button { display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1; padding: 16px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; border-radius: 12px; cursor: pointer; transition: opacity 0.2s, transform 0.1s; }
+.my-trades-action-button:hover { opacity: 0.9; }
+.my-trades-action-button:active { transform: scale(0.98); }
+.my-trades-action-button-text { font-size: 16px; font-weight: 600; color: #ffffff; }
+/* OCO Settings Button */
+.my-trades-settings-button { display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1; padding: 16px; background: linear-gradient(135deg, #10b981 0%, #059669 100%); border: none; border-radius: 12px; cursor: pointer; transition: opacity 0.2s, transform 0.1s; }
+.my-trades-settings-button:hover { opacity: 0.9; }
+.my-trades-settings-button:active { transform: scale(0.98); }
+/* Pending Order Details */
+.my-trades-pending-header { display: flex; flex-direction: row; justify-content: space-between; align-items: flex-start; padding: 20px; }
+.my-trades-pending-header-left { display: flex; flex-direction: row; align-items: center; gap: 12px; }
+.my-trades-action-badge { padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; }
+.my-trades-action-badge.buy { background-color: rgba(16, 185, 129, 0.2); color: #10b981; }
+.my-trades-action-badge.sell { background-color: rgba(239, 68, 68, 0.2); color: #ef4444; }
+.my-trades-pending-info { display: flex; flex-direction: column; }
+.my-trades-pending-symbol { font-size: 18px; font-weight: 700; color: #333333; }
+.my-trades-pending-symbol.dark { color: #e8e8e8; }
+.my-trades-pending-description { font-size: 12px; color: #999999; margin-top: 2px; }
+.my-trades-pending-description.dark { color: #666666; }
+.my-trades-status-badge { display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; }
+.my-trades-status-badge.pending { background-color: rgba(245, 158, 11, 0.2); }
+.my-trades-status-badge-text { font-size: 12px; font-weight: 600; color: #f59e0b; }
+.my-trades-pending-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding: 16px 20px; }
+.my-trades-pending-stat { display: flex; flex-direction: column; align-items: center; }
+.my-trades-pending-footer { padding: 16px 20px; border-top: 1px solid #e0e0e0; }
+.my-trades-pending-footer.dark { border-top-color: #333333; }
+.my-trades-pending-row { display: flex; flex-direction: row; justify-content: space-between; padding: 8px 0; }
+.my-trades-pending-label { font-size: 14px; color: #999999; }
+.my-trades-pending-label.dark { color: #666666; }
+.my-trades-pending-value { font-size: 14px; font-weight: 600; color: #333333; }
+.my-trades-pending-value.dark { color: #e8e8e8; }
+
+/* Spinner */
+.my-trades-spinner { width: 40px; height: 40px; border: 3px solid #e5e7eb; border-top-color: #667eea; border-radius: 50%; animation: my-trades-spin 1s linear infinite; }
+.my-trades-spinner.dark { border-color: #333333; border-top-color: #667eea; }
+.my-trades-spinner.small { width: 20px; height: 20px; border-width: 2px; }
+@keyframes my-trades-spin { to { transform: rotate(360deg); } }
+
+/* Skeleton Loading Animation */
+@keyframes my-trades-skeleton-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.my-trades-skeleton {
+  background: linear-gradient(90deg, #e0e0e0 25%, #f0f0f0 50%, #e0e0e0 75%);
+  background-size: 200% 100%;
+  animation: my-trades-skeleton-shimmer 1.5s ease-in-out infinite;
+  border-radius: 8px;
+}
+.my-trades-skeleton.dark {
+  background: linear-gradient(90deg, #2a2a2a 25%, #3a3a3a 50%, #2a2a2a 75%);
+  background-size: 200% 100%;
+}
+
+/* Skeleton Loading Container - Matches main layout */
+.my-trades-skeleton-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow: hidden;
+  background-color: #f5f5f5;
+}
+.my-trades-skeleton-container.dark {
+  background-color: #121212;
+}
+
+/* Skeleton Filter Bar */
+.my-trades-skeleton-filter-bar {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  padding: 12px 16px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+}
+.my-trades-skeleton-filter-bar.dark {
+  background-color: #1e1e1e;
+  border-bottom-color: #333333;
+}
+
+.my-trades-skeleton-filter-btn {
+  width: 80px;
+  height: 36px;
+  border-radius: 20px;
+}
+
+/* Skeleton Trade Picker */
+.my-trades-skeleton-picker {
+  padding: 16px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+}
+.my-trades-skeleton-picker.dark {
+  background-color: #1e1e1e;
+  border-bottom-color: #333333;
+}
+
+.my-trades-skeleton-picker-title {
+  width: 120px;
+  height: 16px;
+  margin-bottom: 12px;
+  border-radius: 4px;
+}
+
+.my-trades-skeleton-picker-list {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  overflow-x: hidden;
+}
+
+.my-trades-skeleton-picker-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 16px;
+  min-width: 100px;
+  background-color: #f0f0f0;
+  border-radius: 12px;
+}
+.my-trades-skeleton-picker-item.dark {
+  background-color: #2c2c2e;
+}
+
+.my-trades-skeleton-picker-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  margin-bottom: 8px;
+}
+
+.my-trades-skeleton-picker-symbol {
+  width: 50px;
+  height: 14px;
+  margin-bottom: 4px;
+}
+
+.my-trades-skeleton-picker-value {
+  width: 40px;
+  height: 12px;
+}
+
+/* Skeleton Chart Area */
+.my-trades-skeleton-chart-wrapper {
+  padding: 16px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.my-trades-skeleton-chart-container {
+  background-color: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.my-trades-skeleton-chart-container.dark {
+  background-color: #1e1e1e;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Skeleton Position Header */
+.my-trades-skeleton-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 20px;
+}
+
+.my-trades-skeleton-header-left {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.my-trades-skeleton-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 22px;
+}
+
+.my-trades-skeleton-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.my-trades-skeleton-symbol-text {
+  width: 80px;
+  height: 20px;
+}
+
+.my-trades-skeleton-description-text {
+  width: 140px;
+  height: 12px;
+}
+
+.my-trades-skeleton-account-text {
+  width: 100px;
+  height: 11px;
+}
+
+.my-trades-skeleton-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.my-trades-skeleton-price {
+  width: 100px;
+  height: 22px;
+}
+
+.my-trades-skeleton-profit {
+  width: 80px;
+  height: 16px;
+}
+
+/* Skeleton Stats Row */
+.my-trades-skeleton-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 16px 20px;
+  border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+}
+.my-trades-skeleton-stats.dark {
+  border-top-color: #333333;
+  border-bottom-color: #333333;
+}
+
+.my-trades-skeleton-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.my-trades-skeleton-stat-label {
+  width: 60px;
+  height: 12px;
+}
+
+.my-trades-skeleton-stat-value {
+  width: 80px;
+  height: 16px;
+}
+
+/* Skeleton Chart Placeholder */
+.my-trades-skeleton-chart {
+  flex: 1;
+  min-height: 300px;
+  margin: 16px;
+  border-radius: 8px;
+  background-color: #1a1a2e;
+}
+.my-trades-skeleton-chart.dark {
+  background-color: #0d0d1a;
+}
+
+/* Skeleton Action Button */
+.my-trades-skeleton-button {
+  height: 50px;
+  margin: 16px 20px;
+  border-radius: 12px;
+}
+
+/* Option Chart Note - indicator showing underlying stock chart */
+.my-trades-option-chart-note {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  margin: 0 16px;
+  background-color: rgba(102, 126, 234, 0.1);
+  border-radius: 6px;
+  font-size: 12px;
+  color: #667eea;
+}
+.my-trades-option-chart-note.dark {
+  background-color: rgba(102, 126, 234, 0.15);
+  color: #8b9ff0;
+}
+
+/* Cash Position Note - indicator for cash holdings */
+.my-trades-cash-note {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 40px 16px;
+  margin: 16px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(34, 197, 94, 0.05) 100%);
+  border-radius: 12px;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+}
+.my-trades-cash-note span {
+  font-size: 16px;
+  font-weight: 600;
+  color: #10b981;
+}
+.my-trades-cash-note svg {
+  color: #10b981;
+}
+.my-trades-cash-note.dark {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(34, 197, 94, 0.08) 100%);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+.my-trades-cash-note.dark span {
+  color: #34d399;
+}
+.my-trades-cash-note.dark svg {
+  color: #34d399;
+}

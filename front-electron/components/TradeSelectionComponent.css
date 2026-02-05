@@ -1,0 +1,229 @@
+.trade-selection-container {
+  width: 100%;
+  max-width: 480px;
+}
+
+.trade-selection-gradient-border {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 2px;
+  border-radius: 16px;
+}
+
+.trade-selection-inner {
+  background: #1a1a2e;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.trade-selection-header {
+  margin-bottom: 16px;
+}
+
+.trade-selection-title {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 4px;
+}
+
+.trade-selection-subtitle {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+.trade-selection-loading {
+  padding: 24px;
+  text-align: center;
+  color: #9ca3af;
+}
+
+.trade-selection-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.trade-selection-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.trade-selection-item:hover:not(.disabled) {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(102, 126, 234, 0.3);
+}
+
+.trade-selection-item.selected {
+  background: rgba(102, 126, 234, 0.1);
+  border-color: rgba(102, 126, 234, 0.4);
+}
+
+.trade-selection-item.disabled {
+  cursor: default;
+  opacity: 0.7;
+}
+
+.trade-selection-checkbox {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  margin-top: 2px;
+}
+
+.trade-selection-checkbox.checked {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-color: transparent;
+}
+
+.trade-selection-info {
+  flex: 1;
+}
+
+.trade-selection-symbol-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.trade-selection-symbol {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.trade-selection-price {
+  font-size: 14px;
+  font-weight: 500;
+  color: #a78bfa;
+  font-family: 'SF Mono', 'Monaco', 'Inconsolata', monospace;
+}
+
+.trade-selection-action {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.trade-selection-action.long {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+}
+
+.trade-selection-action.short {
+  background: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+}
+
+.trade-selection-levels {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.trade-selection-tp {
+  font-size: 13px;
+  color: #10b981;
+  font-weight: 500;
+}
+
+.trade-selection-sl {
+  font-size: 13px;
+  color: #ef4444;
+  font-weight: 500;
+}
+
+.trade-selection-rationale {
+  font-size: 12px;
+  color: #9ca3af;
+  line-height: 1.4;
+}
+
+.trade-selection-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.trade-selection-cancel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  color: #9ca3af;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.trade-selection-cancel:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.trade-selection-submit {
+  flex: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 16px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.trade-selection-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.trade-selection-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.trade-selection-submitted {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  border-radius: 10px;
+  color: #10b981;
+  font-size: 14px;
+  font-weight: 500;
+}

@@ -1,0 +1,180 @@
+/* OCO Call Component Styles */
+/* Inherits base styles from TradeCallComponent.css */
+
+/* Pulsing animation for loading state */
+.status-dot-pulse {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.oco-card-container {
+  background-color: #1f2937;
+  border-radius: 16px;
+  padding: 16px;
+  margin: 8px 0;
+  border: 1px solid #374151;
+  border-left: 4px solid #6366f1;
+}
+
+.oco-card-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.oco-card-header-left {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.oco-title {
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.oco-subtitle {
+  color: #9ca3af;
+  font-size: 14px;
+}
+
+/* OCO Targets Display */
+.oco-targets {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  margin: 12px 0;
+  padding: 12px;
+  background-color: #374151;
+  border-radius: 12px;
+}
+
+.target-item {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+}
+
+.target-label {
+  color: #9ca3af;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.target-value {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.stop-loss-value {
+  color: #ef4444;
+}
+
+.take-profit-value {
+  color: #10b981;
+}
+
+/* Volatility Badge */
+.volatility-badge {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  align-self: flex-start;
+  background-color: rgba(245, 158, 11, 0.1);
+  padding: 6px 12px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+  gap: 6px;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.volatility-text {
+  color: #f59e0b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* Modal Target Details */
+.targets-detail {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+}
+
+.target-detail-card {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: #374151;
+}
+
+.stop-loss-card {
+  border-left: 3px solid #ef4444;
+}
+
+.take-profit-card {
+  border-left: 3px solid #10b981;
+}
+
+.target-detail-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.target-detail-label {
+  color: #9ca3af;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.target-detail-value {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* Volatility Card */
+.volatility-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background-color: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.volatility-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.volatility-score {
+  color: #f59e0b;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.volatility-description {
+  color: #fbbf24;
+  font-size: 12px;
+}
+

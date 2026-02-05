@@ -1,0 +1,102 @@
+/* MetamorphosisPanel - Inline container at the bottom of the page */
+.metamorphosis-panel { background-color: #ffffff; border: 1px solid #e0e0e0; border-radius: 16px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); display: flex; flex-direction: column; margin-top: 20px; animation: fadeIn 0.3s ease-out; }
+.metamorphosis-panel.dark { background-color: #1e1e1e; border-color: #333333; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Header */
+.metamorphosis-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid #e0e0e0; }
+.metamorphosis-header.dark { border-bottom-color: #333333; }
+.metamorphosis-title { font-size: 18px; font-weight: 700; color: #333333; margin: 0; display: flex; align-items: center; gap: 10px; }
+.metamorphosis-title.dark { color: #e8e8e8; }
+.metamorphosis-close-btn { background: none; border: none; padding: 8px; cursor: pointer; border-radius: 8px; transition: background-color 0.2s; }
+.metamorphosis-close-btn:hover { background-color: rgba(0, 0, 0, 0.05); }
+.metamorphosis-close-btn.dark:hover { background-color: rgba(255, 255, 255, 0.1); }
+
+/* Asset Type Selector */
+.metamorphosis-asset-selector { display: flex; gap: 8px; padding: 16px 20px; border-bottom: 1px solid #e0e0e0; overflow-x: auto; }
+.metamorphosis-asset-selector.dark { border-bottom-color: #333333; }
+.metamorphosis-asset-btn { display: flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: 20px; border: 2px solid #e0e0e0; background-color: #f8f8f8; cursor: pointer; transition: all 0.2s; white-space: nowrap; font-weight: 600; font-size: 14px; color: #555555; }
+.metamorphosis-asset-btn.dark { border-color: #444444; background-color: #2a2a2a; color: #cccccc; }
+.metamorphosis-asset-btn:hover { border-color: #667eea; background-color: rgba(102, 126, 234, 0.1); }
+.metamorphosis-asset-btn.active { border-color: #667eea; background-color: #667eea; color: #ffffff; }
+
+/* Symbol Input */
+.metamorphosis-input-container { display: flex; gap: 12px; padding: 16px 20px; border-bottom: 1px solid #e0e0e0; align-items: center; }
+.metamorphosis-input-container.dark { border-bottom-color: #333333; }
+.metamorphosis-input { flex: 1; padding: 12px 16px; border: 2px solid #e0e0e0; border-radius: 12px; font-size: 16px; font-weight: 600; text-transform: uppercase; background-color: #f8f8f8; color: #333333; outline: none; transition: border-color 0.2s; }
+.metamorphosis-input.dark { border-color: #444444; background-color: #2a2a2a; color: #e8e8e8; }
+.metamorphosis-input:focus { border-color: #667eea; }
+.metamorphosis-input::placeholder { text-transform: none; font-weight: 400; color: #999999; }
+.metamorphosis-analyze-btn { display: flex; align-items: center; gap: 8px; padding: 12px 24px; border-radius: 12px; border: none; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: #ffffff; font-weight: 600; font-size: 15px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+.metamorphosis-analyze-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4); }
+.metamorphosis-analyze-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+/* Tabs */
+.metamorphosis-tabs { display: flex; border-bottom: 1px solid #e0e0e0; }
+.metamorphosis-tabs.dark { border-bottom-color: #333333; }
+.metamorphosis-tab { flex: 1; padding: 14px 20px; border: none; background: none; font-size: 15px; font-weight: 600; color: #888888; cursor: pointer; transition: all 0.2s; border-bottom: 3px solid transparent; }
+.metamorphosis-tab.dark { color: #888888; }
+.metamorphosis-tab:hover { color: #667eea; background-color: rgba(102, 126, 234, 0.05); }
+.metamorphosis-tab.active { color: #667eea; border-bottom-color: #667eea; }
+.metamorphosis-tab.dark.active { color: #667eea; }
+
+/* Content Area */
+.metamorphosis-content { flex: 1; overflow-y: auto; padding: 20px; }
+
+/* Loading State */
+.metamorphosis-loading { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; gap: 16px; }
+.metamorphosis-loading-text { font-size: 16px; color: #888888; }
+.metamorphosis-loading-text.dark { color: #999999; }
+
+/* Error State */
+.metamorphosis-error { display: flex; flex-direction: column; align-items: center; padding: 40px; gap: 12px; }
+.metamorphosis-error-text { font-size: 16px; color: #ef4444; text-align: center; }
+
+/* Empty State */
+.metamorphosis-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; gap: 16px; }
+.metamorphosis-empty-title { font-size: 18px; font-weight: 600; color: #333333; }
+.metamorphosis-empty-title.dark { color: #e8e8e8; }
+.metamorphosis-empty-text { font-size: 14px; color: #888888; text-align: center; }
+
+/* Sound Tab Styles */
+.metamorphosis-sound-container { display: flex; flex-direction: column; gap: 20px; }
+.metamorphosis-sound-controls { display: flex; gap: 12px; align-items: center; }
+.metamorphosis-play-btn { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 28px; border-radius: 30px; border: none; background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%); color: #ffffff; font-weight: 600; font-size: 16px; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+.metamorphosis-play-btn:hover { transform: scale(1.05); box-shadow: 0 4px 16px rgba(34, 197, 94, 0.4); }
+.metamorphosis-play-btn.playing { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+.metamorphosis-play-btn.playing:hover { box-shadow: 0 4px 16px rgba(239, 68, 68, 0.4); }
+
+/* Sound Visualizer */
+.metamorphosis-visualizer-container { width: 100%; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border-radius: 16px; padding: 20px; position: relative; overflow: hidden; }
+.metamorphosis-visualizer-canvas { width: 100%; height: 200px; display: block; }
+.metamorphosis-visualizer-overlay { position: absolute; bottom: 20px; left: 20px; right: 20px; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; }
+.metamorphosis-visualizer-info { display: flex; flex-direction: column; gap: 4px; }
+.metamorphosis-visualizer-label { font-size: 11px; font-weight: 600; color: rgba(255, 255, 255, 0.5); text-transform: uppercase; letter-spacing: 1px; }
+.metamorphosis-visualizer-value { font-size: 16px; font-weight: 700; color: #ffffff; }
+.metamorphosis-visualizer-idle { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 200px; color: rgba(255, 255, 255, 0.4); gap: 12px; }
+.metamorphosis-visualizer-idle-text { font-size: 14px; font-weight: 500; }
+
+/* Pressure Tab Styles */
+.metamorphosis-pressure-container { display: flex; flex-direction: column; gap: 24px; }
+
+/* Pressure Gauge */
+.metamorphosis-gauge { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px; background: linear-gradient(135deg, #f8f8f8 0%, #f0f0f0 100%); border-radius: 16px; }
+.metamorphosis-gauge.dark { background: linear-gradient(135deg, #2a2a2a 0%, #1e1e1e 100%); }
+.metamorphosis-gauge-value { font-size: 64px; font-weight: 800; line-height: 1; }
+.metamorphosis-gauge-label { font-size: 20px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; }
+.metamorphosis-gauge-trend { display: flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: #888888; }
+
+/* Pressure Components */
+.metamorphosis-components { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.metamorphosis-component { display: flex; flex-direction: column; gap: 8px; padding: 16px; background-color: #f8f8f8; border-radius: 12px; }
+.metamorphosis-component.dark { background-color: #2a2a2a; }
+.metamorphosis-component-header { display: flex; justify-content: space-between; align-items: center; }
+.metamorphosis-component-label { font-size: 13px; font-weight: 600; color: #555555; }
+.metamorphosis-component-label.dark { color: #cccccc; }
+.metamorphosis-component-value { font-size: 18px; font-weight: 700; color: #333333; }
+.metamorphosis-component-value.dark { color: #e8e8e8; }
+.metamorphosis-component-bar { height: 6px; background-color: #e0e0e0; border-radius: 3px; overflow: hidden; }
+.metamorphosis-component-bar.dark { background-color: #444444; }
+.metamorphosis-component-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease-out; }
+

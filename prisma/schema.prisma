@@ -1,0 +1,214 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  password      String?
+  role          String    @default("user")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  verificationTokens VerificationToken[]
+}
+
+model VerificationToken {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+}
+
+model Waitlist {
+  id               Int      @id @default(autoincrement())
+  count            Int      @unique @default(autoincrement())
+  name             String?
+  surname          String?
+  organization     String?
+  tradingExperience String? @map("trading_experience")
+  email            String?
+  phone            String?
+  inquiriesMessage String?  @map("inquiries_message") @db.Text
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  @@index([count])
+  @@index([email])
+  @@index([createdAt])
+  @@map("waitlist")
+}
+
+model EnterpriseRequest {
+  id                 String   @id @default(cuid())
+  companyName        String   @map("company_name")
+  email              String
+  representativeName String   @map("representative_name")
+  comments           String?  @db.Text
+  createdAt          DateTime @default(now()) @map("created_at")
+  updatedAt          DateTime @updatedAt @map("updated_at")
+
+  @@index([email])
+  @@index([createdAt])
+  @@index([companyName])
+  @@map("enterprise_requests")
+}
+
+model Admin {
+  id           String    @id @default(cuid())
+  username     String    @unique
+  email        String    @unique
+  passwordHash String    @map("password_hash")
+  fullName     String?   @map("full_name")
+  role         String    @default("admin")
+  isActive     Boolean   @default(true) @map("is_active")
+  lastLogin    DateTime? @map("last_login")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  sessions AdminSession[]
+
+  @@index([username])
+  @@index([email])
+  @@map("admins")
+}
+
+model AdminSession {
+  id        String   @id @default(cuid())
+  adminId   String   @map("admin_id")
+  admin     Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+  token     String   @unique
+  ipAddress String?  @map("ip_address")
+  userAgent String?  @map("user_agent") @db.Text
+  expiresAt DateTime @map("expires_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([adminId])
+  @@index([token])
+  @@index([expiresAt])
+  @@map("admin_sessions")
+}
+
+// Comprehensive logging system for all website activities
+model Log {
+  id String @id @default(cuid())
+
+  // Timestamp and time-based partitioning fields for efficient querying
+  timestamp DateTime @default(now())
+  logYear   Int      @map("log_year")
+  logMonth  Int      @map("log_month")
+  logDay    Int      @map("log_day")
+  logHour   Int      @map("log_hour")
+  log10Min  Int      @map("log_10min")
+
+  // Log classification
+  level    String // DEBUG, INFO, WARN, ERROR, FATAL
+  category String // API, AUTH, DATABASE, FRONTEND, BACKEND, SYSTEM, SECURITY, PERFORMANCE, USER_ACTION, etc.
+  source   String // Component or module that generated the log
+
+  // Core log data
+  message String @db.Text
+
+  // Request/Response context
+  method       String? // HTTP method (GET, POST, etc.)
+  url          String? @db.Text // Request URL
+  statusCode   Int?    @map("status_code") // HTTP status code
+  responseTime Int?    @map("response_time") // Response time in milliseconds
+
+  // User context
+  userId    String? @map("user_id") // User ID if authenticated
+  userEmail String? @map("user_email") // User email if available
+  sessionId String? @map("session_id") // Session identifier
+
+  // Client information
+  ipAddress      String? @map("ip_address") // Client IP address
+  userAgent      String? @map("user_agent") @db.Text // User agent string
+  browser        String? // Browser name
+  browserVersion String? @map("browser_version") // Browser version
+  os             String? // Operating system
+  osVersion      String? @map("os_version") // OS version
+  device         String? // Device type (desktop, mobile, tablet)
+
+  // Geographic information
+  country String? // Country code
+  city    String? // City name
+  region  String? // Region/state
+
+  // Error details
+  errorType    String? @map("error_type") // Error class/type
+  errorMessage String? @map("error_message") @db.Text // Error message
+  errorStack   String? @map("error_stack") @db.Text // Stack trace
+  errorCode    String? @map("error_code") // Application error code
+
+  // Performance metrics
+  memoryUsage Float? @map("memory_usage") // Memory usage in MB
+  cpuUsage    Float? @map("cpu_usage") // CPU usage percentage
+  loadTime    Int?   @map("load_time") // Page load time in ms
+
+  // Database query information
+  queryType         String? @map("query_type") // SELECT, INSERT, UPDATE, DELETE
+  queryTable        String? @map("query_table") // Table name
+  queryDuration     Int?    @map("query_duration") // Query duration in ms
+  queryRowsAffected Int?    @map("query_rows_affected") // Number of rows affected
+
+  // API-specific information
+  apiEndpoint String? @map("api_endpoint") // API endpoint path
+  apiVersion  String? @map("api_version") // API version
+  apiKey      String? @map("api_key") // API key (hashed)
+
+  // Security events
+  securityEvent    String? @map("security_event") // Type of security event
+  securitySeverity String? @map("security_severity") // Security severity level
+  blockedReason    String? @map("blocked_reason") // Reason for blocking
+
+  // Business logic events
+  eventType String? @map("event_type") // Business event type
+  eventData Json?   @map("event_data") // Additional event data
+
+  // Metadata and additional context
+  metadata Json? // Flexible JSON field for additional data
+  tags     String[] // Array of tags for categorization
+
+  // Correlation and tracing
+  traceId      String? @map("trace_id") // Distributed tracing ID
+  spanId       String? @map("span_id") // Span ID for tracing
+  parentSpanId String? @map("parent_span_id") // Parent span ID
+
+  // Environment information
+  environment       String? // production, development, staging
+  serverInstance    String? @map("server_instance") // Server instance identifier
+  deploymentVersion String? @map("deployment_version") // Deployment version
+
+  @@index([timestamp])
+  @@index([level])
+  @@index([category])
+  @@index([source])
+  @@index([userId])
+  @@index([ipAddress])
+  @@index([logYear, logMonth, logDay])
+  @@index([logYear, logMonth, logDay, logHour])
+  @@index([logYear, logMonth, logDay, logHour, log10Min])
+  @@index([category, level, timestamp])
+  @@index([errorType, timestamp])
+  @@index([apiEndpoint, timestamp])
+  @@index([securityEvent, timestamp])
+  @@index([traceId])
+  // Indexes for efficient querying
+  @@map("logs")
+}

@@ -1,0 +1,181 @@
+/**
+ * GuestTutorialOverlay Styles
+ * Spotlight/highlight tutorial overlay for guest mode
+ * Uses clip-path for true cutout effect
+ */
+
+.guest-tutorial-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10000;
+  pointer-events: none;
+}
+
+.tutorial-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  pointer-events: auto;
+  cursor: pointer;
+  transition: clip-path 0.3s ease-out;
+}
+
+.tutorial-highlight {
+  position: absolute;
+  border: 3px solid #007AFF;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 3px rgba(0, 122, 255, 0.3),
+    0 0 30px rgba(0, 122, 255, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+  z-index: 10001;
+  transition: all 0.3s ease-out;
+  background: transparent;
+}
+
+.tutorial-highlight-dark {
+  border-color: #0A84FF;
+  box-shadow:
+    0 0 0 3px rgba(10, 132, 255, 0.3),
+    0 0 30px rgba(10, 132, 255, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.tutorial-tooltip {
+  position: absolute;
+  width: 320px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+  padding: 20px;
+  pointer-events: auto;
+  z-index: 10002;
+  animation: tooltipFadeIn 0.3s ease-out;
+}
+
+.tutorial-tooltip-dark {
+  background: #1c1c1e;
+  color: #ffffff;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes tooltipFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tutorial-tooltip-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.tutorial-tooltip-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #1c1c1e;
+  margin: 0;
+  flex: 1;
+}
+
+.tutorial-tooltip-dark .tutorial-tooltip-title {
+  color: #ffffff;
+}
+
+.tutorial-skip-button {
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  color: #8e8e93;
+  transition: color 0.2s;
+  border-radius: 6px;
+}
+
+.tutorial-skip-button:hover {
+  color: #ff3b30;
+  background: rgba(255, 59, 48, 0.1);
+}
+
+.tutorial-tooltip-description {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #636366;
+  margin: 0 0 16px 0;
+}
+
+.tutorial-tooltip-dark .tutorial-tooltip-description {
+  color: #aeaeb2;
+}
+
+.tutorial-tooltip-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tutorial-step-counter {
+  font-size: 13px;
+  color: #8e8e93;
+  font-weight: 500;
+}
+
+.tutorial-nav-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.tutorial-nav-button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tutorial-prev-button {
+  background: #f2f2f7;
+  color: #636366;
+}
+
+.tutorial-tooltip-dark .tutorial-prev-button {
+  background: #2c2c2e;
+  color: #aeaeb2;
+}
+
+.tutorial-prev-button:hover {
+  background: #e5e5ea;
+}
+
+.tutorial-tooltip-dark .tutorial-prev-button:hover {
+  background: #3a3a3c;
+}
+
+.tutorial-next-button {
+  background: #007AFF;
+  color: #ffffff;
+}
+
+.tutorial-next-button:hover {
+  background: #0056b3;
+}
+

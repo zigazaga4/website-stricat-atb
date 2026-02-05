@@ -1,0 +1,49 @@
+/**
+ * AIThinkingIndicator.css - Styles for the AI thinking indicator component
+ * Modern, minimalistic design matching the AllTradeBots UI
+ */
+
+/* Container - centered */
+.thinking-indicator-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  margin-bottom: 8px;
+}
+
+/* Dots container */
+.thinking-dots-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Individual dot styling with animation */
+.thinking-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #6366f1;
+  animation: thinking-pulse 1.4s ease-in-out infinite;
+}
+
+/* Dark mode dot color */
+.thinking-indicator-dark .thinking-dot {
+  background-color: #818cf8;
+}
+
+/* Pulsing animation - dots fade in and out with scale */
+@keyframes thinking-pulse {
+  0%, 80%, 100% {
+    opacity: 0.3;
+    transform: scale(0.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+

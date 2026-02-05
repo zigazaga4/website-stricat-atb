@@ -1,0 +1,369 @@
+/* Brokerage screen container - full screen */
+.brokerage-screen-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  background-color: #f5f5f5;
+}
+.brokerage-screen-container.dark {
+  background-color: #1a1a1a;
+}
+
+.container { display: flex; flex-direction: column; height: 100%; background-color: #FFFFFF; }
+.container.dark { background-color: #1a1a1a; }
+.center-content { justify-content: center; align-items: center; }
+
+/* Brokerage header with back button */
+.brokerage-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 16px 20px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+}
+.brokerage-header.dark {
+  background-color: #2a2a2a;
+  border-bottom-color: #333;
+}
+
+.back-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+.back-button:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+.back-button.dark:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.brokerage-header-title {
+  flex: 1;
+  font-size: 20px;
+  font-weight: 700;
+  color: #000000;
+  margin: 0;
+  text-align: center;
+}
+.brokerage-header-title.dark {
+  color: #ffffff;
+}
+
+.header-spacer {
+  width: 40px;
+}
+
+.header { display: flex; flex-direction: row; justify-content: space-between; align-items: center; padding: 16px; border-bottom: 1px solid #E0E0E0; background-color: #FFFFFF; }
+.header.dark { border-bottom-color: #333; background-color: #2a2a2a; }
+.header-title { font-size: 20px; font-weight: bold; color: #000000; margin: 0; }
+.header-title.dark { color: #FFFFFF; }
+.close-button { padding: 8px; background: none; border: none; cursor: pointer; font-size: 24px; color: #666; }
+
+.content { flex: 1; padding: 20px; overflow-y: auto; }
+
+/* Brokerage content area */
+.brokerage-content {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.accounts-container { margin-bottom: 24px; }
+
+.account-card { display: flex; flex-direction: column; width: 100%; text-align: left; background-color: #FFFFFF; border-radius: 16px; padding: 20px; margin-bottom: 16px; border: none; cursor: pointer; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08); transition: transform 0.2s, box-shadow 0.2s; }
+.account-card:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12); }
+.account-card.dark { background-color: #2a2a2a; box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3); }
+
+.account-header { display: flex; flex-direction: row; align-items: center; margin-bottom: 16px; }
+.account-logo { width: 40px; height: 40px; border-radius: 8px; margin-right: 12px; object-fit: contain; }
+.account-info { display: flex; flex-direction: column; }
+.account-institution { font-size: 18px; font-weight: 600; color: #000000; }
+.account-institution.dark { color: #FFFFFF; }
+.account-name { font-size: 14px; color: #666666; margin-top: 4px; }
+.account-name.dark { color: #999999; }
+
+.account-details { margin-bottom: 12px; }
+.account-detail-row { display: flex; flex-direction: row; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #f0f0f0; }
+.account-detail-row:last-child { border-bottom: none; }
+.account-detail-label { font-size: 14px; color: #666666; }
+.account-detail-label.dark { color: #999999; }
+.account-detail-value { font-size: 14px; font-weight: 600; color: #000000; }
+.account-detail-value.dark { color: #FFFFFF; }
+
+.view-details-container { padding-top: 8px; }
+.view-details-text { font-size: 14px; color: #007AFF; }
+
+.empty-state { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 24px; }
+.empty-state-title { font-size: 20px; font-weight: 600; color: #000000; margin-bottom: 8px; text-align: center; }
+.empty-state-title.dark { color: #FFFFFF; }
+.empty-state-text { font-size: 16px; color: #666666; text-align: center; }
+.empty-state-text.dark { color: #999999; }
+
+.actions-container { display: flex; flex-direction: column; gap: 12px; padding: 20px 0; }
+.primary-button { width: 100%; padding: 16px; background-color: #007AFF; border: none; border-radius: 12px; color: #FFFFFF; font-size: 16px; font-weight: 600; cursor: pointer; transition: background-color 0.2s; }
+.primary-button:hover { background-color: #0056b3; }
+.primary-button:disabled { opacity: 0.6; cursor: not-allowed; }
+.secondary-button { width: 100%; padding: 16px; background-color: transparent; border: 1px solid #007AFF; border-radius: 12px; color: #007AFF; font-size: 16px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.secondary-button.dark { border-color: #58a6ff; color: #58a6ff; }
+.secondary-button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0, 0, 0, 0.5); z-index: 1000; display: flex; align-items: center; justify-content: center; }
+
+.spinner-large { width: 40px; height: 40px; border: 3px solid #e5e7eb; border-top-color: #007AFF; border-radius: 50%; animation: spin 1s linear infinite; }
+.spinner-small { width: 20px; height: 20px; border: 2px solid rgba(0, 122, 255, 0.3); border-top-color: #007AFF; border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-text { font-size: 16px; color: #586069; margin-top: 16px; }
+.loading-text.dark { color: #8b949e; }
+
+/* Account card wrapper for positioning disconnect button */
+.account-card-wrapper {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+/* Disconnect button styling */
+.disconnect-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: none;
+  background-color: rgba(255, 68, 68, 0.1);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s, transform 0.2s;
+  z-index: 10;
+}
+
+.disconnect-button:hover {
+  background-color: rgba(255, 68, 68, 0.2);
+  transform: scale(1.05);
+}
+
+.disconnect-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.disconnect-button.dark {
+  background-color: rgba(255, 68, 68, 0.15);
+}
+
+.disconnect-button.dark:hover {
+  background-color: rgba(255, 68, 68, 0.25);
+}
+
+/* Adjust account card margin when inside wrapper */
+.account-card-wrapper .account-card {
+  margin-bottom: 0;
+}
+
+/* Guest Mode - Available Brokerages Section */
+.guest-brokerages-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 0;
+}
+
+.section-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #24292e;
+  margin: 0;
+}
+.section-title.dark {
+  color: #e6e6e6;
+}
+
+.section-subtitle {
+  font-size: 14px;
+  color: #586069;
+  margin: 0;
+}
+.section-subtitle.dark {
+  color: #8b949e;
+}
+
+.guest-brokerages-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: calc(100vh - 280px);
+  overflow-y: auto;
+}
+
+.guest-brokerage-card {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  border: 1px solid #e0e0e0;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.guest-brokerage-card.dark {
+  background-color: #2a2a2a;
+  border-color: #3a3a3a;
+}
+.guest-brokerage-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+.guest-brokerage-card.dark:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.guest-brokerage-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: contain;
+  background-color: #f6f8fa;
+}
+
+.guest-brokerage-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 4px;
+}
+
+.guest-brokerage-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: #24292e;
+}
+.guest-brokerage-name.dark {
+  color: #e6e6e6;
+}
+
+.guest-brokerage-description {
+  font-size: 13px;
+  color: #586069;
+  line-height: 1.4;
+}
+.guest-brokerage-description.dark {
+  color: #8b949e;
+}
+
+.guest-brokerage-tags {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.guest-brokerage-tag {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-weight: 500;
+}
+.guest-brokerage-tag.region {
+  background-color: #e3f2fd;
+  color: #1565c0;
+}
+.guest-brokerage-tag.region.dark {
+  background-color: rgba(30, 136, 229, 0.2);
+  color: #64b5f6;
+}
+.guest-brokerage-tag.asset {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+.guest-brokerage-tag.asset.dark {
+  background-color: rgba(46, 125, 50, 0.2);
+  color: #81c784;
+}
+.guest-brokerage-tag.open {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+.guest-brokerage-tag.open.dark {
+  background-color: rgba(46, 125, 50, 0.2);
+  color: #81c784;
+}
+.guest-brokerage-tag.closed {
+  background-color: #ffebee;
+  color: #c62828;
+}
+.guest-brokerage-tag.closed.dark {
+  background-color: rgba(198, 40, 40, 0.2);
+  color: #ef9a9a;
+}
+
+/* Error Banner */
+.error-banner {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background-color: #ffebee;
+  border: 1px solid #ffcdd2;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+.error-banner.dark {
+  background-color: rgba(198, 40, 40, 0.15);
+  border-color: rgba(198, 40, 40, 0.3);
+}
+.error-text {
+  font-size: 14px;
+  color: #c62828;
+  flex: 1;
+}
+.error-banner.dark .error-text {
+  color: #ef9a9a;
+}
+.error-dismiss {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #c62828;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+}
+.error-banner.dark .error-dismiss {
+  color: #ef9a9a;
+}
+
+/* Guest Info Card */
+.guest-info-card {
+  padding: 20px;
+  background-color: #e3f2fd;
+  border-radius: 12px;
+  border: 1px solid #90caf9;
+}
+.guest-info-card.dark {
+  background-color: rgba(30, 136, 229, 0.15);
+  border-color: rgba(30, 136, 229, 0.3);
+}
+.guest-info-text {
+  font-size: 14px;
+  color: #1565c0;
+  margin: 0;
+  line-height: 1.5;
+}
+.guest-info-text.dark {
+  color: #90caf9;
+}
